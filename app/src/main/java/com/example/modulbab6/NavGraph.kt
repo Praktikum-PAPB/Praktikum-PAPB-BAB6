@@ -1,5 +1,6 @@
 package com.example.modulbab6
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -15,7 +16,7 @@ object Destinations {
 @Composable
 fun NavGraph(navController: NavHostController) {
     NavHost(navController = navController, startDestination =
-        Destinations.HOME) {
+        Destinations.PROFILE) {
         composable(Destinations.HOME) {
             HomeScreen(navController)
         }
@@ -28,6 +29,9 @@ fun NavGraph(navController: NavHostController) {
         }
         composable(Destinations.PROFILE) {
             ProfileScreen(navController)
+        }
+        composable(Destinations.HOME) {
+            Text("Ini adalah layar 'home' DUPLIKAT")
         }
     }
 }
