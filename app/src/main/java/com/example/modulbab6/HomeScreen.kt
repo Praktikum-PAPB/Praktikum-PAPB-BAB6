@@ -21,7 +21,7 @@ fun HomeScreen(navController: NavHostController) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Button(onClick = {
-            navController.navigate("detail/Hello from Home")
+            navController.navigate("detail")
         }) {
             Text("Go to Detail")
         }
