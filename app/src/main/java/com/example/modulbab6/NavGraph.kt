@@ -9,7 +9,7 @@ import androidx.navigation.navArgument
 
 object Destinations {
     const val HOME = "home"
-    const val DETAIL = "detail/{message}"
+    const val DETAIL = "detail"
     const val PROFILE = "profile"
 }
 @Composable
@@ -21,8 +21,8 @@ fun NavGraph(navController: NavHostController) {
         }
         composable(
             route = Destinations.DETAIL,
-            arguments = listOf(navArgument("message") { type =
-                NavType.StringType })
+//            arguments = listOf(navArgument("message") { type =
+//                NavType.StringType })
         ) { backStackEntry ->
             DetailScreen(backStackEntry.arguments?.getString("message"))
         }
