@@ -15,7 +15,7 @@ object Destinations {
 @Composable
 fun NavGraph(navController: NavHostController) {
     NavHost(navController = navController, startDestination =
-        Destinations.HOME) {
+        Destinations.PROFILE) {
         composable(Destinations.HOME) {
             HomeScreen(navController)
         }
