@@ -1,5 +1,6 @@
 package com.example.modulbab6
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -26,10 +27,21 @@ fun HomeScreen(navController: NavHostController) {
             Text("Go to Detail")
         }
         Spacer(modifier = Modifier.height(16.dp))
+
         Button(onClick = {
             navController.navigate("profile")
         }) {
             Text("Go to Profile")
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(onClick = {
+            try {
+                navController.navigate("unknown")
+            } catch (e: IllegalArgumentException) {
+                Log.e("HomeScreen", "Error: Rute 'unknown' tidak ditemukan!")
+            }
+        }) {
+            Text("Go to Unknown (Handled)")
         }
     }
 }
